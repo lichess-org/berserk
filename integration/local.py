@@ -140,7 +140,7 @@ def get_project_python_version() -> str | None:
 class ChangeHandler(PatternMatchingEventHandler):
     def __init__(self, on_change_callback: Callable[[], None]) -> None:
         super().__init__(
-            patterns=["*.py"],
+            patterns=["*.py", "**/*.py"],
             ignore_patterns=[],
             ignore_directories=True,
             case_sensitive=False,
