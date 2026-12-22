@@ -62,3 +62,36 @@ def test_pgn_handler_parse_stream():
 
     result = fmt.parse_stream(m_response)
     assert list(result) == ["one\ntwo", "three"]
+
+
+def test_pgn_stream_ignores_extra_separators():
+    response = mock.Mock()
+    response.iter_lines.return_value = [
+        b"",
+        b"",
+        b'[Event "First"]',
+        b"",
+        b"1. e4 *",
+        b"",
+        b"",
+        b"",
+        b"  ",
+        b"1. d4 *",
+    ]
+    assert list(fmts.PGN.parse_stream(response)) == [
+        '[Event "First"]\n\n1. e4 *',
+        "1. d4 *",
+    ]
+
+
+def test_pgn_stream_closed_after_keep_alive():
+    # Lichess sends a single space as keep-alive on broadcast streams.
+    response = mock.Mock()
+    response.iter_lines.return_value = [b"1. e4 *", b"", b"", b" "]
+    assert list(fmts.PGN.parse_stream(response)) == ["1. e4 *"]
+
+
+def test_blank_pgn_stream():
+    response = mock.Mock()
+    response.iter_lines.return_value = [b"", b"  ", b""]
+    assert list(fmts.PGN.parse_stream(response)) == []
