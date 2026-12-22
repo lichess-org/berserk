@@ -125,7 +125,8 @@ class PgnHandler(FormatHandler[str]):
         lines: List[str] = []
         for line in response.iter_lines():
             decoded_line = line.decode("utf-8")
-            if decoded_line.strip():
+            # whitespace-only lines are keep-alives between games, but may be part of a comment
+            if decoded_line.strip() or (lines and decoded_line):
                 lines.append(decoded_line)
             elif lines and lines[-1]:
                 lines.append("")

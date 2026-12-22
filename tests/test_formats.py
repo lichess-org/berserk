@@ -91,6 +91,12 @@ def test_pgn_stream_closed_after_keep_alive():
     assert list(fmts.PGN.parse_stream(response)) == ["1. e4 *"]
 
 
+def test_pgn_stream_keeps_whitespace_lines_in_game():
+    response = mock.Mock()
+    response.iter_lines.return_value = [b"1. e4 { a", b" ", b" ", b"b } *", b"", b""]
+    assert list(fmts.PGN.parse_stream(response)) == ["1. e4 { a\n \n \nb } *"]
+
+
 def test_blank_pgn_stream():
     response = mock.Mock()
     response.iter_lines.return_value = [b"", b"  ", b""]
