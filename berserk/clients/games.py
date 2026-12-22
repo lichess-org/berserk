@@ -23,6 +23,7 @@ class Games(FmtClient):
         opening: bool | None = None,
         literate: bool | None = None,
         accuracy: bool | None = None,
+        division: bool | None = None,
     ) -> str | Dict[str, Any]:
         """Get one finished game as PGN or JSON.
 
@@ -37,6 +38,7 @@ class Games(FmtClient):
         :param opening: whether to include the opening name
         :param literate: whether to include literate the PGN
         :param accuracy: whether to include accuracy percent of each player when available JSON only
+        :param division: include middlegame and endgame start plies in JSON when available
         :return: exported game, as JSON or PGN
         """
         path = f"/game/export/{game_id}"
@@ -49,6 +51,7 @@ class Games(FmtClient):
             "opening": opening,
             "literate": literate,
             "accuracy": accuracy,
+            "division": division,
         }
         if self._use_pgn(as_pgn):
             return self._r.get(path, params=params, fmt=PGN)
@@ -68,6 +71,7 @@ class Games(FmtClient):
         literate: bool | None = None,
         accuracy: bool | None = None,
         players: str | None = None,
+        division: bool | None = None,
     ) -> Iterator[str] | Iterator[Dict[str, Any]]:
         """Export the ongoing game, or the last game played, of a user.
 
@@ -82,6 +86,7 @@ class Games(FmtClient):
         :param opening: whether to include the opening name
         :param literate: whether to include literate the PGN
         :param accuracy: whether to include accuracy percent of each player when available JSON only
+        :param division: include middlegame and endgame start plies in JSON when available
         :param players: URL of text file containing real names and ratings for PGN
         :return: iterator over the exported games, as JSON or PGN
         """
@@ -96,6 +101,7 @@ class Games(FmtClient):
             "literate": literate,
             "players": players,
             "accuracy": accuracy,
+            "division": division,
         }
         if self._use_pgn(as_pgn):
             yield from self._r.get(path, params=params, stream=True, fmt=PGN)
@@ -131,6 +137,7 @@ class Games(FmtClient):
         sort: str | None = None,
         literate: bool | None = None,
         accuracy: bool | None = None,
+        division: bool | None = None,
     ) -> Iterator[str] | Iterator[Dict[str, Any]]:
         """Get games by player.
 
@@ -157,6 +164,7 @@ class Games(FmtClient):
         :param sort: Sort the order of games
         :param literate: whether to include literate the PGN
         :param accuracy: whether to include accuracy percent of each player when available JSON only
+        :param division: include middlegame and endgame start plies in JSON when available
         :return: iterator over the exported games, as JSON or PGN
         """
         path = f"/api/games/user/{username}"
@@ -181,6 +189,7 @@ class Games(FmtClient):
             "sort": sort,
             "literate": literate,
             "accuracy": accuracy,
+            "division": division,
         }
         if self._use_pgn(as_pgn):
             yield from self._r.get(path, params=params, fmt=PGN, stream=True)
@@ -203,6 +212,7 @@ class Games(FmtClient):
         evals: bool | None = None,
         opening: bool | None = None,
         accuracy: bool | None = None,
+        division: bool | None = None,
     ) -> Iterator[str] | Iterator[Dict[str, Any]]:
         """Get multiple games by ID.
 
@@ -215,6 +225,7 @@ class Games(FmtClient):
             when available
         :param opening: whether to include the opening name
         :param accuracy: whether to include accuracy percent of each player when available JSON only
+        :param division: include middlegame and endgame start plies in JSON when available
         :return: iterator over the exported games, as JSON or PGN
         """
         path = "/api/games/export/_ids"
@@ -225,6 +236,7 @@ class Games(FmtClient):
             "evals": evals,
             "opening": opening,
             "accuracy": accuracy,
+            "division": division,
         }
         payload = ",".join(game_ids)
         if self._use_pgn(as_pgn):
