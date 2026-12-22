@@ -21,6 +21,7 @@ To be released
   ``client.studies.get_by_user`` to get the metadata of all studies
   of a given user.
 * Added ``bots.handle_draw_offer`` and ``bots.handle_takeback_offer`` to handle draw and takeback offers
+* Fixed empty strings being yielded by PGN streams that contain extra blank lines or keep-alives.
 * Added ``client.external_engine.analyse``, ``client.external_engine.acquire_request``, ``client.external_engine.answer_request`` to handle analysis with an external engine
 
 

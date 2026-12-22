@@ -123,15 +123,15 @@ class PgnHandler(FormatHandler[str]):
         :return: iterator over multiple PGN texts
         """
         lines: List[str] = []
-        last_line = True
         for line in response.iter_lines():
             decoded_line = line.decode("utf-8")
-            if last_line or decoded_line:
+            if decoded_line.strip():
                 lines.append(decoded_line)
-            else:
+            elif lines and lines[-1]:
+                lines.append("")
+            elif lines:
                 yield "\n".join(lines).strip()
                 lines = []
-            last_line = decoded_line
 
         if lines:
             yield "\n".join(lines).strip()
